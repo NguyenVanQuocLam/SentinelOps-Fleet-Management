@@ -1,0 +1,30 @@
+:root,
+[data-theme='light'] {
+  --so-bg: #f3f6fb;
+  --so-surface: #ffffff;
+  --so-surface-2: #f8fafc;
+  --so-text: #122033;
+  --so-muted: #3e4d63;
+  --so-border: #d5dfec;
+  --so-accent: #0f766e;
+  --so-accent-soft: rgba(15, 118, 110, 0.12);
+  --so-shadow: 0 10px 30px rgba(18, 32, 51, 0.06);
+  --so-radius: 12px;
+  --so-space: 8px;
+  --so-font: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --so-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --so-bg: #0b1220;
+  --so-surface: #121a2b;
+  --so-surface-2: #182338;
+  --so-text: #e7eefc;
+  --so-muted: #b7c3d9;
+  --so-border: #2a3a55;
+  --so-accent: #2dd4bf;
+  --so-accent-soft: rgba(45, 212, 191, 0.14);
+  --so-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
