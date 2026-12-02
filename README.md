@@ -46,7 +46,7 @@
 ## 🏁 Quick Start
 
 ### Prerequisites
-- Node.js >= 20
+- Node.js `^20.19.0` or `>=22.12.0` (required by Vite 8)
 - npm >= 10
 
 ### Installation
@@ -73,6 +73,31 @@ npm run dev
 - `npm run lint` — Check code style with ESLint.
 - `npm run format` — Automatically format codebase with Prettier.
 - `npm test` — Run all 33 unit and component tests via Vitest.
+
+---
+
+## 🌐 Deploy to GitHub Pages
+
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
+
+1. Push the repository to GitHub with `main` as the default branch.
+2. Open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the **Deploy GitHub Pages** workflow manually).
+
+The workflow runs lint, typecheck, tests, and the production build. It sets the Vite base path automatically:
+
+- Project site (`https://<user>.github.io/<repo>/`): base is `/<repo>/`.
+- User site (`https://<user>.github.io/`): base is `/`.
+- Custom domain: set `BASE_PATH=/` manually in the build step.
+
+The build is copied to `dist/404.html` so client-side routes work on refresh and direct links.
+
+Optional API overrides can be configured under **Settings → Secrets and variables → Actions → Variables**:
+
+| Variable                  | Default                              |
+| ------------------------- | ------------------------------------ |
+| `VITE_FLEET_API_BASE_URL` | `https://api.sondahub.com/v1/fleet`  |
+| `VITE_FLEET_WS_URL`       | `wss://api.sondahub.com/v1/fleet/ws` |
 
 ---
 
