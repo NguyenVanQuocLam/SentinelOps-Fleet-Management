@@ -76,28 +76,24 @@ npm run dev
 
 ---
 
-## 🌐 Deploy to Cloudflare Pages
+## 🌐 Deploy to Cloudflare
 
-The app is a static Single Page Application and can be built directly by Cloudflare Pages from Git.
+The app is a static Single Page Application deployed as a Cloudflare Worker with static assets.
 
 1. Push the repository to GitHub or GitLab.
-2. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and select the repository.
+2. In the Cloudflare dashboard, create or connect a Worker to the repository.
 3. Configure the build:
 
    | Setting | Value |
    | --- | --- |
-   | Framework preset | `Vite` |
    | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` |
    | Build output directory | `dist` |
    | Node.js version | `22.12.0` (environment variable `NODE_VERSION`) |
 
 4. Save and deploy.
 
-`public/_redirects` is included in the build output so client-side routes work on refresh and direct links:
-
-```
-/* /index.html 200
-```
+`wrangler.jsonc` configures the assets directory and SPA routing, so client-side routes work on refresh and direct links without a `_redirects` file.
 
 Optional API overrides can be set under **Settings → Environment variables** for both Production and Preview:
 
