@@ -76,23 +76,30 @@ npm run dev
 
 ---
 
-## 🌐 Deploy to GitHub Pages
+## 🌐 Deploy to Cloudflare Pages
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
+The app is a static Single Page Application and can be built directly by Cloudflare Pages from Git.
 
-1. Push the repository to GitHub with `main` as the default branch.
-2. Open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the **Deploy GitHub Pages** workflow manually).
+1. Push the repository to GitHub or GitLab.
+2. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and select the repository.
+3. Configure the build:
 
-The workflow runs lint, typecheck, tests, and the production build. It sets the Vite base path automatically:
+   | Setting | Value |
+   | --- | --- |
+   | Framework preset | `Vite` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Node.js version | `22.12.0` (environment variable `NODE_VERSION`) |
 
-- Project site (`https://<user>.github.io/<repo>/`): base is `/<repo>/`.
-- User site (`https://<user>.github.io/`): base is `/`.
-- Custom domain: set `BASE_PATH=/` manually in the build step.
+4. Save and deploy.
 
-The build is copied to `dist/404.html` so client-side routes work on refresh and direct links.
+`public/_redirects` is included in the build output so client-side routes work on refresh and direct links:
 
-Optional API overrides can be configured under **Settings → Secrets and variables → Actions → Variables**:
+```
+/* /index.html 200
+```
+
+Optional API overrides can be set under **Settings → Environment variables** for both Production and Preview:
 
 | Variable                  | Default                              |
 | ------------------------- | ------------------------------------ |

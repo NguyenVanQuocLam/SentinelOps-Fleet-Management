@@ -1,30 +1,98 @@
+// Design tokens extracted from stitch_sentinelops_iot_fleet_dashboard / DESIGN.md
 :root,
-[data-theme='light'] {
-  --so-bg: #f3f6fb;
-  --so-surface: #ffffff;
-  --so-surface-2: #f8fafc;
-  --so-text: #122033;
-  --so-muted: #3e4d63;
-  --so-border: #d5dfec;
-  --so-accent: #0f766e;
-  --so-accent-soft: rgba(15, 118, 110, 0.12);
-  --so-shadow: 0 10px 30px rgba(18, 32, 51, 0.06);
-  --so-radius: 12px;
-  --so-space: 8px;
-  --so-font: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  --so-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  color-scheme: light;
+[data-theme='dark'] {
+  // Midnight Obsidian Canvas & Surfaces
+  --so-bg: #051424;
+  --so-surface-lowest: #010f1f;
+  --so-surface-low: #0d1c2d;
+  --so-surface: #122131;
+  --so-surface-high: #1c2b3c;
+  --so-surface-highest: #273647;
+  --so-surface-bright: #2c3a4c;
+
+  // Structural hairline borders
+  --so-border: rgba(66, 71, 84, 0.4);
+  --so-border-subtle: rgba(255, 255, 255, 0.08);
+  --so-border-strong: #1e293b;
+
+  // Content & Typography
+  --so-text: #d4e4fa;
+  --so-text-variant: #c2c6d6;
+  --so-muted: #8c909f;
+  --so-outline-variant: #424754;
+
+  // Brand, Signals & Accents
+  --so-primary: #4d8eff;
+  --so-primary-tint: #adc6ff;
+  --so-on-primary: #002e6a;
+  --so-secondary: #4cd7f6;
+  --so-secondary-container: #03b5d3;
+  --so-tertiary: #4ae176;
+  --so-tertiary-container: #00a74b;
+  --so-warning: #f59e0b;
+  --so-error: #ffb4ab;
+  --so-error-container: #93000a;
+
+  // Shadows & Elevation
+  --so-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --so-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.55);
+  --so-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.7);
+
+  // Radii
+  --so-radius-xs: 2px;
+  --so-radius-sm: 4px;
+  --so-radius: 8px;
+  --so-radius-lg: 12px;
+  --so-radius-full: 9999px;
+
+  // Fonts
+  --so-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --so-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: dark;
 }
 
-[data-theme='dark'] {
-  --so-bg: #0b1220;
-  --so-surface: #121a2b;
-  --so-surface-2: #182338;
-  --so-text: #e7eefc;
-  --so-muted: #b7c3d9;
-  --so-border: #2a3a55;
-  --so-accent: #2dd4bf;
-  --so-accent-soft: rgba(45, 212, 191, 0.14);
-  --so-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  color-scheme: dark;
+[data-theme='light'] {
+  --so-bg: #f4f7fb;
+  --so-surface-lowest: #ffffff;
+  --so-surface-low: #f8fafc;
+  --so-surface: #ffffff;
+  --so-surface-high: #edf2f7;
+  --so-surface-highest: #e2e8f0;
+  --so-surface-bright: #ffffff;
+
+  --so-border: #cbd5e1;
+  --so-border-subtle: rgba(0, 0, 0, 0.06);
+  --so-border-strong: #94a3b8;
+
+  --so-text: #0f172a;
+  --so-text-variant: #334155;
+  --so-muted: #64748b;
+  --so-outline-variant: #94a3b8;
+
+  --so-primary: #2563eb;
+  --so-primary-tint: #3b82f6;
+  --so-on-primary: #ffffff;
+  --so-secondary: #0891b2;
+  --so-secondary-container: #06b6d4;
+  --so-tertiary: #16a34a;
+  --so-tertiary-container: #22c55e;
+  --so-warning: #d97706;
+  --so-error: #dc2626;
+  --so-error-container: #fee2e2;
+
+  --so-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --so-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --so-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --so-radius-xs: 2px;
+  --so-radius-sm: 4px;
+  --so-radius: 8px;
+  --so-radius-lg: 12px;
+  --so-radius-full: 9999px;
+
+  --so-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --so-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
 }

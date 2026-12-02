@@ -9,23 +9,35 @@ type PageHeaderProps = {
   description?: string
   crumbs?: Crumb[]
   extra?: ReactNode
+  clusterTag?: string
 }
 
-export function PageHeader({ title, description, crumbs, extra }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  description,
+  crumbs,
+  extra,
+  clusterTag = 'CLUSTER-PROD-01',
+}: PageHeaderProps) {
   return (
-    <header className="so-page-header">
-      <div>
+    <div className="so-sub-header">
+      <div className="so-sub-header-info">
         {crumbs && crumbs.length > 0 ? (
-          <Breadcrumb
-            items={crumbs.map((crumb) => ({
-              title: crumb.to ? <Link to={crumb.to}>{crumb.label}</Link> : crumb.label,
-            }))}
-          />
+          <div style={{ marginBottom: 4 }}>
+            <Breadcrumb
+              items={crumbs.map((crumb) => ({
+                title: crumb.to ? <Link to={crumb.to}>{crumb.label}</Link> : crumb.label,
+              }))}
+            />
+          </div>
         ) : null}
-        <h1>{title}</h1>
-        {description ? <p className="so-muted">{description}</p> : null}
+        <div className="so-sub-header-title-row">
+          <h1>{title}</h1>
+          {clusterTag ? <span className="so-cluster-tag">{clusterTag}</span> : null}
+        </div>
+        {description ? <p>{description}</p> : null}
       </div>
-      {extra ? <div>{extra}</div> : null}
-    </header>
+      {extra ? <div className="so-sub-header-actions">{extra}</div> : null}
+    </div>
   )
 }

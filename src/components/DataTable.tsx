@@ -13,6 +13,7 @@ type DataTableProps<T extends object> = {
   rowKey?: TableProps<T>['rowKey']
   pagination?: TableProps<T>['pagination']
   scroll?: TableProps<T>['scroll']
+  onRow?: TableProps<T>['onRow']
   onChange?: (
     pagination: TablePaginationConfig,
     filters: Record<string, FilterValue | null>,

@@ -79,7 +79,7 @@ export type RangeKey = (typeof RANGE_OPTIONS)[number]['value']
 export const API_PAGE_SIZE_MAX = 200
 
 export const FLEET_API_BASE_URL =
-  import.meta.env.VITE_FLEET_API_BASE_URL ?? 'https://api.sondahub.com/v1/fleet'
+  import.meta.env.VITE_FLEET_API_BASE_URL || 'https://api.sondahub.com/v1/fleet'
 
 export const FLEET_WS_URL =
-  import.meta.env.VITE_FLEET_WS_URL ?? 'wss://api.sondahub.com/v1/fleet/ws'
+  import.meta.env.VITE_FLEET_WS_URL || 'wss://api.sondahub.com/v1/fleet/ws'

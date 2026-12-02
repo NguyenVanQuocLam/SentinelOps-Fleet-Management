@@ -1,43 +1,31 @@
-import { Tag } from 'antd'
 import { memo } from 'react'
 import { labelize } from '@/utils/format'
 
-const COLORS: Record<string, string> = {
-  online: 'green',
-  offline: 'default',
-  degraded: 'orange',
-  provisioning: 'blue',
-  retired: 'default',
-  active: 'green',
-  maintenance: 'gold',
-  decommissioned: 'default',
-  open: 'red',
-  acknowledged: 'gold',
-  resolved: 'green',
-  muted: 'default',
-  info: 'blue',
-  warning: 'orange',
-  critical: 'red',
-  good: 'green',
-  estimated: 'gold',
-  suspect: 'red',
-  queued: 'default',
-  sent: 'processing',
-  acked: 'green',
-  failed: 'red',
-  expired: 'default',
-  connected: 'green',
-  connecting: 'processing',
-  disconnected: 'orange',
-  error: 'red',
-  idle: 'default',
-}
-
 type StatusBadgeProps = {
   value?: string | null
+  showDot?: boolean
 }
 
-export const StatusBadge = memo(function StatusBadge({ value }: StatusBadgeProps) {
+export const StatusBadge = memo(function StatusBadge({ value, showDot = true }: StatusBadgeProps) {
   if (!value) return <span className="so-muted">—</span>
-  return <Tag color={COLORS[value] ?? 'default'}>{labelize(value)}</Tag>
+
+  const lower = value.toLowerCase()
+  let variant = 'is-neutral'
+
+  if (['online', 'healthy', 'resolved', 'good', 'active'].includes(lower)) {
+    variant = 'is-online'
+  } else if (['warning', 'degraded', 'acknowledged', 'maintenance', 'suspect'].includes(lower)) {
+    variant = 'is-warning'
+  } else if (['critical', 'offline', 'error', 'failed', 'open', 'decommissioned'].includes(lower)) {
+    variant = 'is-critical'
+  } else if (['info', 'sent', 'provisioning', 'connected', 'connecting'].includes(lower)) {
+    variant = 'is-info'
+  }
+
+  return (
+    <span className={`so-badge ${variant}`}>
+      {showDot ? <span className="so-badge-dot" /> : null}
+      <span>{labelize(value)}</span>
+    </span>
+  )
 })
