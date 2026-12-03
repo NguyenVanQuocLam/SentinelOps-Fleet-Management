@@ -52,7 +52,7 @@
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/sentinelops-fleet-management.git
+git clone https://github.com/NguyenVanQuocLam/sentinelops-fleet-management.git
 cd sentinelops-fleet-management
 
 # Install dependencies
